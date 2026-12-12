@@ -2,7 +2,21 @@
 
 [![Code licence](https://img.shields.io/badge/code-MIT-green?style=flat-square)](LICENSE) [![Book licence](https://img.shields.io/badge/book-CC%20BY--NC%204.0-green?style=flat-square)](LICENSE-CONTENT.md) ![Live](https://img.shields.io/badge/live-datagoblin.ca-brightgreen?style=flat-square) ![Bilingual](https://img.shields.io/badge/EN%20%7C%20FR-bilingual-blueviolet?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square)
 
-## Pick a question
+Data Goblin is a free [English](https://datagoblin.ca) and [French](https://datagoblin.ca/fr) field guide to AI, power and data in Canada. The goblin keeps the receipts. You can check them.
+
+## Follow one claim
+
+How much electricity did B.C. data centres **ask for**, and how much could BC Hydro **offer**? Those are two different numbers.
+
+1. Open [Chapter 8](https://datagoblin.ca/chapter/8?section=the-canadian-specific-carbon-arithmetic&receipt=117#receipt-passage-117) at the sentence about 15 applications.
+2. Select the highlighted words, then open [receipt #117](https://datagoblin.ca/receipts#receipt-117). Without JavaScript, use **View receipt #117**. Compare BC Hydro’s intake figures with the regulation and check the dated review.
+3. Choose **Read the passage in the guide** to land back on that sentence.
+
+**En français** · [Chapitre 8](https://datagoblin.ca/fr/chapter/8?section=the-canadian-specific-carbon-arithmetic&receipt=117#receipt-passage-117) → [Reçu nº 117](https://datagoblin.ca/fr/receipts#receipt-117) → **Lire le passage du guide**.
+
+[![Receipt 117 shows electricity requested, the two-year cap, a dated review and links to the original sources.](docs/images/receipt-117.png)](https://datagoblin.ca/receipts#receipt-117)
+
+## Pick another question
 
 - Who pays for the power? [Data centres](https://datagoblin.ca/topic/data-centres) · [Centres de données](https://datagoblin.ca/fr/topic/data-centres)
 - What does the evidence say about hiring? [Labour](https://datagoblin.ca/topic/labour) · [Emploi](https://datagoblin.ca/fr/topic/labour)
@@ -11,14 +25,9 @@
 
 ## How the reader is built
 
-The bridge between the manuscript and the live reader at
-**[datagoblin.ca](https://datagoblin.ca)**. One command turns the book, the Receipts
-Ledger, and the Glossary into the JSON the reader consumes.
-
-Data Goblin is an interactive field guide about AI, power, and data in Canada. The repo
-is organized around one central promise: the manuscript and receipts remain the source of
-truth, and the web app renders that evidence trail rather than inventing its own content.
-It is playful at the edges, serious in the receipts drawer.
+One command turns the manuscript, Receipts Ledger and Glossary into the JSON the
+reader consumes. The claim links connect each marked phrase to its ledger entry.
+That lets a reader check a source without losing their place in the book.
 
 ## 🚦 Repository Status
 
