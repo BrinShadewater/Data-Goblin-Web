@@ -1,4 +1,4 @@
-import { createElement, Suspense, useEffect, useState } from "react";
+import { type ComponentType, createElement, Suspense, useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import { ThemeProvider, useTheme } from "./ThemeContext";
 import { LanguageProvider, useLanguage } from "./LanguageContext";
@@ -54,7 +54,9 @@ function docTitleFor(pathname: string): string {
     : "Data Goblin — A Field Guide to AI, Power, and Data in Canada";
 }
 
-function Shell() {
+type StartupProps = { homePage?: ComponentType };
+
+function Shell({ homePage }: StartupProps) {
   const { c } = useTheme();
   const { mode } = useReader();
   const { lang } = useLanguage();
@@ -156,11 +158,11 @@ function Shell() {
       >
         <Routes>
           {APP_ROUTES.map(({ path, Page }) => (
-            <Route key={path} path={path} element={createElement(Page)} />
+            <Route key={path} path={path} element={createElement(path === "/" && homePage ? homePage : Page)} />
           ))}
           {/* French edition: same pages mounted under /fr (language read from the URL). */}
           {APP_ROUTES.map(({ path, Page }) => (
-            <Route key={"fr:" + path} path={path === "/" ? "/fr" : path === "*" ? "/fr/*" : "/fr" + path} element={createElement(Page)} />
+            <Route key={"fr:" + path} path={path === "/" ? "/fr" : path === "*" ? "/fr/*" : "/fr" + path} element={createElement(path === "/" && homePage ? homePage : Page)} />
           ))}
         </Routes>
       </Suspense>
@@ -184,14 +186,14 @@ function Shell() {
   );
 }
 
-export default function App() {
+export default function App(props: StartupProps) {
   return (
     <BrowserRouter>
       <LanguageProvider>
         <ThemeProvider>
           <ReaderProvider>
             <ListenProvider>
-              <Shell />
+              <Shell {...props} />
             </ListenProvider>
           </ReaderProvider>
         </ThemeProvider>

@@ -7,7 +7,7 @@ const loadLootPage = () => import("./pages/LootPage");
 const loadMapPage = () => import("./pages/MapPage");
 const loadAboutPage = () => import("./pages/AboutPage");
 const loadContributePage = () => import("./pages/ContributePage");
-const loadLandingPage = () => import("./pages/LandingPage");
+export const loadLandingPage = () => import("./pages/LandingPage");
 const loadPrivacyPage = () => import("./pages/PrivacyPage");
 const loadUpdatesPage = () => import("./pages/UpdatesPage");
 const loadNotFoundPage = () => import("./pages/NotFoundPage");

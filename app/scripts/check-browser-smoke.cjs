@@ -1413,6 +1413,36 @@ async function runDataCentreReceiptFocusSmoke(browser, baseUrl) {
   console.log("PASS mobile Data Centres B.C. receipt #117 receives keyboard focus with delayed reference links");
 }
 
+async function runHomepageStartupSmoke(browser, baseUrl) {
+  for (const [prefix, chunk] of [["", "LandingPage"], ["/fr", "LandingPage"], ["/fr", "ui-fr"]]) {
+    await withAppPage(browser, baseUrl, VIEWPORTS[2], async (page) => {
+      let release;
+      const blocked = new Promise((resolve) => { release = resolve; });
+      const pattern = `**/assets/${chunk}-*.js`;
+      await page.route(pattern, async (route) => {
+        await blocked;
+        await route.continue();
+      });
+      try {
+        const request = page.waitForRequest(pattern);
+        await page.goto(baseUrl + (prefix || "/"), { waitUntil: "domcontentloaded" });
+        await request;
+        // Let React commit a fallback if startup stopped waiting for the route.
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+        const intro = page.locator("[data-prerender-hero] .dg-hero-btn-primary");
+        assert(await intro.isVisible(), `Missing homepage while waiting for ${chunk}`);
+        assert(await intro.getAttribute("href") === prefix + "/chapter/0#about-this-manual", "Wrong introduction link");
+        await page.locator("[data-prerender-hero] .dg-home-questions a").last().click({ trial: true });
+      } finally {
+        release();
+      }
+      await page.locator("#dg-main #home-questions-heading").waitFor();
+      assert(await page.locator("[data-prerender-hero]").count() === 0, "Duplicate static hero after startup");
+    });
+    console.log(`PASS homepage during delayed ${chunk} on ${prefix || "/"}`);
+  }
+}
+
 async function main() {
   assert(fs.existsSync(path.join(distDir, "index.html")), "dist/index.html not found. Run npm run build first.");
   const server = createServer();
@@ -1422,6 +1452,7 @@ async function main() {
   const browser = await chromium.launch();
 
   try {
+    await runHomepageStartupSmoke(browser, baseUrl);
     await runReceiptLocaleLoadingSmoke(browser, baseUrl);
     await runLatestUpdateSmoke(browser, baseUrl);
     await runReceiptPermalinkSmoke(browser, baseUrl);

@@ -453,36 +453,45 @@ function homeQuestionsHtml(lang) {
   return `<section class="dg-home-questions" aria-labelledby="home-questions-heading"><h2 id="home-questions-heading">${esc(homeQuestions.heading[lang])}</h2><ul>${links}</ul></section>`;
 }
 
-function homeHeroHtml() {
-  const nav = NAV_EN.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join("") + `<a href="/fr" hreflang="fr-CA" lang="fr-CA">Édition française</a>`;
-  const flagSet = "/art/panels/canada-flag-panel-400w.webp 400w, /art/panels/canada-flag-panel-640w.webp 640w, /art/panels/canada-flag-panel-960w.webp 960w, /art/panels/canada-flag-panel.webp 1024w";
+function homeHeroHtml(lang) {
+  const french = lang === "fr";
+  const prefix = french ? "/fr" : "";
+  // The homepage already presents both reader destinations as prominent links.
+  const readerLinks = new Set([prefix + readerEntry.introduction.href, prefix + readerEntry.guide.href]);
+  const nav = (french ? NAV_FR : NAV_EN).filter(([href]) => !readerLinks.has(href))
+    .map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join("") +
+    (french ? '<a href="/" hreflang="en-CA" lang="en-CA">English edition</a>' : '<a href="/fr" hreflang="fr-CA" lang="fr-CA">Édition française</a>');
+  const flag = `/art/panels/canada-flag-panel${french ? "-fr" : ""}`;
+  const flagSet = `${flag}-400w.webp 400w, ${flag}-640w.webp 640w, ${flag}-960w.webp 960w, ${flag}.webp 1024w`;
   const heroSet = HERO_SRCSET;
+  const book = JSON.parse(fs.readFileSync(path.join(DIST, "content", french ? "fr" : "", "book.json"), "utf8"));
   return `<div data-prerender-hero>` +
-    `<nav class="dg-srnav" aria-label="Primary navigation">${nav}</nav>` +
+    `<nav class="dg-srnav" aria-label="${french ? "Navigation principale" : "Primary navigation"}">${nav}</nav>` +
     `<div class="dg-topbar"></div>` +
+    (french ? '<div class="dg-translation-notice">Traduction automatique — en cours de révision.</div>' : "") +
     `<main class="dg-heromain"><section class="dg-hero">` +
       `<div class="dg-hero-col">` +
-        `<div class="dg-hero-eyebrow">Free interactive web book · June 2026</div>` +
+        `<div class="dg-hero-eyebrow">${french ? "Livre web interactif gratuit ·" : "Free interactive web book ·"} ${esc(book.asOf)}</div>` +
         `<div class="dg-hero-titlerow">` +
           `<h1 class="dg-hero-title">Data Goblin</h1>` +
-          `<img class="dg-hero-flag" src="/art/panels/canada-flag-panel-640w.webp" srcset="${flagSet}" sizes="(max-width: 720px) 150px, 210px" width="1024" height="1024" alt="" aria-hidden="true" decoding="async" />` +
+          `<img class="dg-hero-flag" src="${flag}-640w.webp" srcset="${flagSet}" sizes="(max-width: 720px) 150px, 210px" width="1024" height="1024" alt="" aria-hidden="true" decoding="async" />` +
         `</div>` +
-        `<p class="dg-hero-subtitle">A Field Guide to AI, Power, and Data in Canada</p>` +
-        `<p class="dg-hero-body">${esc(HOME_DESC_EN)}</p>` +
+        `<p class="dg-hero-subtitle">${esc(book.subtitle)}</p>` +
+        `<p class="dg-hero-body">${esc(french ? HOME_DESC_FR : HOME_DESC_EN)}</p>` +
         `<div class="dg-hero-cta">` +
-          `<a class="dg-hero-btn dg-hero-btn-primary" href="${readerEntry.introduction.href}">${esc(readerEntry.introduction.en)}</a>` +
-          `<a class="dg-hero-btn dg-hero-btn-secondary" href="${readerEntry.guide.href}">${esc(readerEntry.guide.en)}</a>` +
+          `<a class="dg-hero-btn dg-hero-btn-primary" href="${prefix}${readerEntry.introduction.href}">${esc(readerEntry.introduction[lang])}</a>` +
+          `<a class="dg-hero-btn dg-hero-btn-secondary" href="${prefix}${readerEntry.guide.href}">${esc(readerEntry.guide[lang])}</a>` +
         `</div>` +
       `</div>` +
       `<div class="dg-hero-card">` +
-        `<img class="dg-hero-img" src="/art/panels/hero-panel-640w.webp" srcset="${heroSet}" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 650px" width="1024" height="1024" alt="Data Goblin inspecting a trail of receipts and glowing evidence crystals" fetchpriority="high" decoding="async" />` +
+        `<img class="dg-hero-img" src="/art/panels/hero-panel-640w.webp" srcset="${heroSet}" sizes="(max-width: 720px) 92vw, (max-width: 1100px) 46vw, 650px" width="1024" height="1024" alt="${french ? "Data Goblin inspecte une piste de reçus et de cristaux de preuves éclatantes" : "Data Goblin inspecting a trail of receipts and glowing evidence crystals"}" fetchpriority="high" decoding="async" />` +
       `</div>` +
-    `</section>${homeQuestionsHtml("en")}</main>` +
+    `</section>${homeQuestionsHtml(lang)}</main>` +
   `</div>`;
 }
 
 function seoShell(route, h1, desc, lang) {
-  if (route === "" && lang === "en") return homeHeroHtml();
+  if (route === "") return homeHeroHtml(lang);
   const nav = (lang === "fr" ? NAV_FR : NAV_EN).map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join("");
   const altHref = lang === "fr" ? (route || "/") : "/fr" + route;
   const altLabel = lang === "fr" ? "English edition" : "Édition française";

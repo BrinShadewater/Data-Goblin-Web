@@ -21,12 +21,16 @@ export function isI18nReady(): boolean {
   return FR !== null;
 }
 
+// Homepage startup also waits for this dictionary before replacing French HTML.
+export async function loadFrenchUi() {
+  FR = (await import("./ui-fr")).default;
+}
+
 export function setUiLang(lang: Lang) {
   currentLang = lang;
   if (lang === "fr" && !FR && !loading) {
     loading = true;
-    import("./ui-fr")
-      .then((m) => { FR = m.default; })
+    loadFrenchUi()
       .catch(() => { FR = {}; })
       .finally(() => { loading = false; listeners.forEach((f) => f()); });
   }

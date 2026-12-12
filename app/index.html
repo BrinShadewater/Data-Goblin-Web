@@ -275,7 +275,7 @@
       html[data-theme="dark"] [data-prerender-hero] { background: #080c12; }
       .dg-topbar { flex-shrink: 0; height: 72px; border-bottom: 1px solid #ddd5c0; }
       html[data-theme="dark"] .dg-topbar { border-bottom-color: #1c2230; }
-      .dg-heromain { flex: 1; overflow: hidden; background: #ece5d3; }
+      .dg-heromain { flex: 1; overflow: auto; background: #ece5d3; }
       html[data-theme="dark"] .dg-heromain { background: #10141c; }
       .dg-home-questions { position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 12px clamp(24px, 5vw, 64px) 24px; color: #1a2e4a; }
       .dg-home-questions h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; margin: 0 0 12px; }
@@ -297,6 +297,8 @@
       html[data-theme="dark"] .dg-hero-subtitle { color: #c8c2b0; }
       .dg-hero-body { font-family: 'Source Serif 4', Georgia, serif; font-size: 18px; line-height: 1.7; color: #2e2b20; max-width: 760px; margin: 0 0 28px; }
       html[data-theme="dark"] .dg-hero-body { color: #bfb9a8; }
+      .dg-translation-notice { text-align: center; padding: 6px 14px; background: #e4edf8; color: #1f5488; font: 11px/1.4 monospace; }
+      html[data-theme="dark"] .dg-translation-notice { background: #0f1c2c; color: #9cc8f0; }
       .dg-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
       .dg-hero-btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 2px; font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 800; padding: 14px 18px; text-decoration: none; }
       .dg-hero-btn-primary { background: #2d5a27; border: 1px solid #1f4a1a; color: #fffaf0; }
@@ -305,9 +307,20 @@
       html[data-theme="dark"] .dg-hero-btn-secondary { border-color: #74b85e; color: #74b85e; }
       .dg-hero-card { background: #faf8f0; border: 1px solid #ddd5c0; border-radius: 6px; box-shadow: 0 18px 48px rgba(60,50,30,0.24); padding: clamp(14px, 2.4vw, 28px); min-width: 0; }
       html[data-theme="dark"] .dg-hero-card { background: #161a24; border-color: #1c2230; box-shadow: 0 18px 48px rgba(0,0,0,0.55); }
+      /* Match the French edition in ThemeContext while the UI dictionary loads. */
+      html:lang(fr)[data-theme="light"] [data-prerender-hero] { background: #c6ccd6; }
+      html:lang(fr)[data-theme="light"] .dg-heromain { background: #dde2ec; }
+      html:lang(fr)[data-theme="light"] .dg-hero-card,
+      html:lang(fr)[data-theme="light"] .dg-home-questions a { background: #f3f6fb; border-color: #ccd3e0; }
+      html:lang(fr)[data-theme="light"] .dg-hero-btn-primary { background: #1f5488; border-color: #164878; }
+      html:lang(fr)[data-theme="light"] .dg-hero-btn-secondary { color: #1f5488; border-color: #1f5488; }
+      html:lang(fr)[data-theme="dark"] .dg-hero-btn-primary { background: #5fb0e6; border-color: #4f9ad6; }
+      html:lang(fr)[data-theme="dark"] .dg-hero-btn-secondary { color: #5fb0e6; border-color: #5fb0e6; }
       .dg-hero-img { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 50dvh; object-fit: contain; mix-blend-mode: multiply; }
       html[data-theme="dark"] .dg-hero-img { mix-blend-mode: normal; opacity: 0.92; }
       .dg-srnav { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+      .dg-srnav:focus-within { z-index: 2; width: 100%; height: auto; clip: auto; white-space: normal; padding: 12px; background: #f3f6fb; }
+      .dg-srnav:focus-within a { display: inline-block; padding: 6px; color: #164878; }
     </style>
   </head>
   <body>
