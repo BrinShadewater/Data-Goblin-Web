@@ -1,6 +1,15 @@
 # Data Goblin — Interactive Edition Pipeline 🧾
 
-![Licence](https://img.shields.io/badge/licence-CC%20BY--NC-green?style=flat-square) ![Live](https://img.shields.io/badge/live-datagoblin.ca-brightgreen?style=flat-square) ![Bilingual](https://img.shields.io/badge/EN%20%7C%20FR-bilingual-blueviolet?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square)
+[![Code licence](https://img.shields.io/badge/code-MIT-green?style=flat-square)](LICENSE) [![Book licence](https://img.shields.io/badge/book-CC%20BY--NC%204.0-green?style=flat-square)](LICENSE-CONTENT.md) ![Live](https://img.shields.io/badge/live-datagoblin.ca-brightgreen?style=flat-square) ![Bilingual](https://img.shields.io/badge/EN%20%7C%20FR-bilingual-blueviolet?style=flat-square) ![Shadewater Labs](https://img.shields.io/badge/Shadewater%20Labs-%E2%9A%97%EF%B8%8F-6b4fa2?style=flat-square)
+
+## Pick a question
+
+- Who pays for the power? [Data centres](https://datagoblin.ca/topic/data-centres) · [Centres de données](https://datagoblin.ca/fr/topic/data-centres)
+- What does the evidence say about hiring? [Labour](https://datagoblin.ca/topic/labour) · [Emploi](https://datagoblin.ca/fr/topic/labour)
+
+[Open the Receipts Ledger](https://datagoblin.ca/receipts) to check a source, review its history or return to the passage it supports.
+
+## How the reader is built
 
 The bridge between the manuscript and the live reader at
 **[datagoblin.ca](https://datagoblin.ca)**. One command turns the book, the Receipts
@@ -51,8 +60,7 @@ $env:NODE_ENV='development'
 npm run verify
 ```
 
-`npm run verify` checks that generated content matches the deployed public
-copy, runs pagination sanity checks, and then runs the production build.
+[`npm run verify`](app/scripts/verify.cjs) compares the generated and public content, checks pagination, receipt caching, claim links and French corrections, then builds the reader. Image checks, performance budgets and browser smoke tests run against the build.
 
 Before opening a manuscript release PR, run the read-only source comparison
 from the website checkout. Pass the private manuscript checkout and repeat
