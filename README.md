@@ -23,53 +23,38 @@ How much electricity did B.C. data centres **ask for**, and how much could BC Hy
 
 [Open the Receipts Ledger](https://datagoblin.ca/receipts) to check a source, review its history or return to the passage it supports.
 
-## How the reader is built
+## Run the reader
 
-One command turns the manuscript, Receipts Ledger and Glossary into the JSON the
-reader consumes. The claim links connect each marked phrase to its ledger entry.
-That lets a reader check a source without losing their place in the book.
+The English and French editions are live at [datagoblin.ca](https://datagoblin.ca). This checkout includes the generated book, glossary and receipts. You can run the reader without the private manuscript.
 
-## 🚦 Repository Status
+Use Node.js 22.12 or newer. Start in the repository root.
 
-Live, in both languages. [datagoblin.ca](https://datagoblin.ca) serves the English and
-French editions from this repo via Vercel. Content changes flow through the pipeline
-below; code changes go through PRs like anywhere else. An earlier version of this README
-described a launch-prep project wiring mockup components to placeholder data — that era
-is over, and the reader is the real thing.
-
-## 🧭 What This Project Does
-
-- Converts manuscript, receipt, glossary, trap, and link material into structured JSON.
-- Publishes a React reader with chapters, receipts, search, notes, bookmarks, data
-  figures, a listen bar, and theme controls.
-- Ships the French edition alongside the English one — machine-translated by the
-  OPUS-MT pipeline, then corrected, with a hand-curated UI dictionary for the chrome.
-- Preserves verification flags instead of hiding unfinished evidence work. An
-  unverified claim wears an honest "open flag" badge in public, which *is* the brand.
-
-```
-python3 pipeline/build_content.py
+```shell
+cd app
+npm ci --include=dev
+npm run dev
 ```
 
-Re-run it any time the manuscript changes. The manuscript stays the single source of
-truth — nobody hand-edits chapter JSON, ever. (The goblin checked. Nobody.)
-
-Chapter, receipt, and glossary counts are deliberately not recorded here — enumerated
-counts rot the moment the book grows. The build prints its own counts every run; trust
-the freshest output over any document, including this one.
+Open the local address Vite prints. Try Chapter 8, open a receipt, then follow the link back to the passage. Switch to French and try the same trip.
 
 ## ✅ Validation
 
-On Windows, regenerate content and verify the app with:
+Stop the development server. Stay in `app/` and make sure `python` is on your path. [CI](.github/workflows/ci.yml) uses Python 3.12. On Windows the content check also tries `py -3`.
 
-```powershell
-.\update-content.bat
-cd app
-$env:NODE_ENV='development'
+```shell
+npx playwright install chromium
 npm run verify
 ```
 
-[`npm run verify`](app/scripts/verify.cjs) compares the generated and public content, checks pagination, receipt caching, claim links and French corrections, then builds the reader. Image checks, performance budgets and browser smoke tests run against the build.
+[Verification](app/scripts/verify.cjs) compares both copies of the generated content, checks pagination, claim links, receipt caching and French corrections, then builds the reader. It also checks images, performance budgets and browser behaviour. CI installs Chromium with `--with-deps` on Linux.
+
+## How the book gets here
+
+The pipeline turns the manuscript, Receipts Ledger and glossary into the JSON the reader uses. The French edition starts with an OPUS-MT translation and includes reviewed corrections and a hand-written interface dictionary. An open flag stays visible while a claim needs more evidence. The goblin keeps those receipts too.
+
+### For manuscript maintainers
+
+To regenerate content on Windows, the website checkout must sit directly inside the private manuscript folder. Run [`update-content.bat`](update-content.bat) from the website root, then repeat the checks above. The [builder](pipeline/build_content.py) reads the source documents one directory up. Make source changes there and regenerate both JSON copies. The build prints the current counts.
 
 Before opening a manuscript release PR, run the read-only source comparison
 from the website checkout. Pass the private manuscript checkout and repeat
@@ -106,8 +91,7 @@ docs/           project brief, maintenance, and the local-storage contract
 ```
 
 The manuscript, the Receipts Ledger, and the private `Sources/` research captures live
-in the separate (private) manuscript repo — never here. Generated JSON crosses over;
-sources do not.
+in a separate private repository. Only the generated reader content belongs here.
 
 ## 📚 Documentation
 
