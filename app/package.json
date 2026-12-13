@@ -25,7 +25,7 @@
     "check:i18n": "node scripts/check-i18n-gaps.cjs"
   },
   "dependencies": {
-    "@vercel/speed-insights": "^2.0.0",
+    "@vercel/speed-insights": "^2.1.1",
     "lucide-react": "^0.577.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
