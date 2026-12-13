@@ -1,7 +1,7 @@
 const fs = require("fs");
 const http = require("http");
 const path = require("path");
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const searchQuestions = require("./search-questions.json");
 const searchHoldoutQuestions = require("./search-holdout-questions.json");
 const latestUpdate = require("../src/latestUpdate.json");
@@ -1413,15 +1413,72 @@ async function runDataCentreReceiptFocusSmoke(browser, baseUrl) {
   console.log("PASS mobile Data Centres B.C. receipt #117 receives keyboard focus with delayed reference links");
 }
 
+async function mobileReceiptRoundTrip(browser, baseUrl) {
+  const { chapter, section } = receiptNotes[117].passage;
+  const viewport = VIEWPORTS.find(v => v.name === "mobile");
+  await withAppPage(browser, baseUrl, viewport, async (page) => {
+    page.setDefaultTimeout(10000);
+    const fit = async () => {
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        `Horizontal overflow at ${page.url()}`);
+    };
+    const marker = page.locator('[data-reader-scroll] button[data-receipt-id="117"]');
+    const position = page.locator('[aria-live="polite"][aria-atomic="true"]');
+    const path = `/chapter/${chapter}?receipt=117#${section}`;
+    await page.goto(baseUrl + path);
+    await marker.waitFor();
+    const original = await position.textContent();
+    await fit();
+    await marker.tap();
+    await page.getByRole("dialog", { name: /Receipt/i }).locator('a[href="/receipts#receipt-117"]').tap();
+
+    for (const [step, lang] of ["en", "fr", "en"].entries()) {
+      const french = lang === "fr";
+      const prefix = french ? "/fr" : "";
+      // Tap may start a provisional navigation that the client-side router cancels.
+      await page.waitForFunction(target => location.href === target, `${baseUrl}${prefix}/receipts#receipt-117`);
+      await page.locator(`html[lang="${lang}-CA"]`).waitFor({ state: "attached" });
+      const row = page.locator("#receipt-117");
+      const ledger = require(`../public/content${prefix}/receipts.json`);
+      const source = ledger.find(entry => entry.id === 117).links[0][1];
+      await row.locator(`a[href="${source}"]`).first().waitFor();
+      await fit();
+      if (step < 2) {
+        await page.getByRole("button", { name: french ? "Ouvrir le menu" : "Open menu", exact: true }).tap();
+        const menu = page.getByRole("dialog", { name: "Menu" });
+        await menu.getByRole("button", { name: french ? "Read in English" : "Lire en français (traduction automatique)" }).tap();
+        await menu.waitFor({ state: "hidden" });
+      }
+    }
+    await page.locator("#receipt-117").getByRole("link", { name: "Read the passage in the guide" }).tap();
+    await page.waitForFunction(target => location.href === target, baseUrl + path);
+    await page.waitForFunction(() => {
+      const button = document.querySelector('button[data-receipt-id="117"]:focus');
+      const panel = button?.closest("[data-reader-scroll]");
+      if (!panel) return false;
+      const b = button.getBoundingClientRect(), p = panel.getBoundingClientRect();
+      return b.top >= p.top && b.bottom <= p.bottom && b.bottom <= innerHeight && b.top >= 0;
+    });
+    assert(original && await position.textContent() === original, "Lost the original page after changing languages");
+    await fit();
+  }, { hasTouch: true });
+  console.log("PASS mobile WebKit: chapter 8, receipt #117, English → French → English, exact return");
+}
+
 async function main() {
   assert(fs.existsSync(path.join(distDir, "index.html")), "dist/index.html not found. Run npm run build first.");
   const server = createServer();
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();
   const baseUrl = `http://127.0.0.1:${address.port}`;
-  const browser = await chromium.launch();
-
+  const webkitOnly = process.argv.includes("--webkit");
+  let browser;
   try {
+    browser = await (webkitOnly ? webkit : chromium).launch();
+    if (webkitOnly) {
+      await mobileReceiptRoundTrip(browser, baseUrl);
+      return;
+    }
     await runReceiptLocaleLoadingSmoke(browser, baseUrl);
     await runLatestUpdateSmoke(browser, baseUrl);
     await runReceiptPermalinkSmoke(browser, baseUrl);
@@ -1462,7 +1519,7 @@ async function main() {
     await runTimingSmoke(browser, baseUrl);
     console.log("Browser smoke checks passed.");
   } finally {
-    await browser.close().catch(() => {});
+    await browser?.close().catch(() => {});
     await new Promise((resolve) => server.close(resolve));
   }
 }

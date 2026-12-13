@@ -18,6 +18,7 @@
     "check:budgets": "node scripts/check-performance-budgets.cjs",
     "check:built-site": "node scripts/check-built-site-smoke.cjs",
     "check:browser": "node scripts/check-browser-smoke.cjs",
+    "check:webkit": "node scripts/check-browser-smoke.cjs --webkit",
     "verify": "node scripts/verify.cjs",
     "check:anchors": "node scripts/check-claim-anchors.cjs",
     "fix:fr": "node scripts/apply-fr-corrections.cjs",
