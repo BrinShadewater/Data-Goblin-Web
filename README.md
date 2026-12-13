@@ -42,11 +42,12 @@ Open the local address Vite prints. Try Chapter 8, open a receipt, then follow t
 Stop the development server. Stay in `app/` and make sure `python` is on your path. [CI](.github/workflows/ci.yml) uses Python 3.12. On Windows the content check also tries `py -3`.
 
 ```shell
-npx playwright install chromium
+npx playwright install chromium webkit
 npm run verify
+npm run check:webkit
 ```
 
-[Verification](app/scripts/verify.cjs) compares both copies of the generated content, checks pagination, claim links, receipt caching and French corrections, then builds the reader. It also checks images, performance budgets and browser behaviour. CI installs Chromium with `--with-deps` on Linux.
+[Verification](app/scripts/verify.cjs) compares both copies of the generated content, checks pagination, claim links, receipt caching and French corrections, then builds the reader. It also checks images, performance budgets and browser behaviour in Chromium. The WebKit check uses the same build at phone width. It follows receipt #117, switches to French and back, then checks that the reader returns to the exact claim. CI installs both browsers with `--with-deps` on Linux.
 
 ## How the book gets here
 
