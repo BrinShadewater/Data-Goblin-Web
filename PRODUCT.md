@@ -42,8 +42,8 @@ site can copy the prose; it cannot copy an auditable claim ledger.
 - **Content pipeline is the only route for book text**: edit `DataGoblin-Complete.md`,
   then `update-content.bat`. Chapter JSON is generated and must never be hand-edited.
   The one hand-editable surface is `content/art-map.json`.
-- Six skills cover this project (`data-goblin-manuscript-check` gates deploys;
-  `deploy-web-edition` owns shipping; plus figures, receipts, i18n, voice).
+- Five skills cover this project (`data-goblin-manuscript-check` gates deploys; plus
+  figures, receipts, i18n, voice). Shipping steps are in `CLAUDE.md` and `AGENTS.md`.
 - `WORK-LOG.md` is the cross-agent handoff trail — read before starting, append after.
 - **Corrected 2026-08-01: the bundle build runs locally now.** This said it could not
   (rolldown shipping no win32 binding). `npm run build` exits 0 in ~800ms, and
