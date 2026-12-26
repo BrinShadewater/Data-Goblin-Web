@@ -95,7 +95,8 @@ invocation and the `.js` to `.cjs` rename step.
 
 ## Claude-specific
 
-`deploy-web-edition` owns the build and ship procedure, and `data-goblin-manuscript-check`
-gates it. Run the check before the content pipeline, not after.
+This file and `AGENTS.md` own the build and ship procedure; there is no separate deploy skill
+(`deploy-web-edition` was retired on 2026-12-26). `data-goblin-manuscript-check` gates it. Run
+the check before the content pipeline, not after.
 
 Session close and the `WORK-LOG.md` append are covered in `../CLAUDE.md`.
